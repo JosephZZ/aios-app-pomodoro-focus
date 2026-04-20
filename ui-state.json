@@ -1,0 +1,69 @@
+{
+  "spec": {
+    "layout": {
+      "type": "stack",
+      "props": { "gap": "xl", "padding": "xl", "align": "center" },
+      "children": [
+        {
+          "type": "row",
+          "props": { "justify": "between", "align": "center", "gap": "md" },
+          "children": [
+            { "type": "heading", "props": { "text": "Pomodoro Focus", "level": 2 } },
+            { "type": "badge", "props": { "text": "$bindings.modeLabel", "variant": "$bindings.modeVariant" } }
+          ]
+        },
+        { "type": "divider", "props": {} },
+        {
+          "type": "stack",
+          "props": { "gap": "md", "align": "center" },
+          "children": [
+            { "type": "heading", "props": { "text": "$bindings.timerDisplay", "level": 1 } },
+            { "type": "text", "props": { "text": "$bindings.currentTask", "variant": "muted" } }
+          ]
+        },
+        {
+          "type": "progress",
+          "props": { "value": "$bindings.progressValue", "max": 100 }
+        },
+        {
+          "type": "row",
+          "props": { "gap": "md", "justify": "center" },
+          "children": [
+            {
+              "type": "button",
+              "props": { "label": "$bindings.primaryLabel", "variant": "primary" },
+              "events": { "click": { "action": "agent-message", "message": "toggle timer (primary button pressed)" } }
+            },
+            {
+              "type": "button",
+              "props": { "label": "Reset", "variant": "ghost" },
+              "events": { "click": { "action": "agent-message", "message": "reset the timer to idle state" } }
+            },
+            {
+              "type": "button",
+              "props": { "label": "Skip", "variant": "ghost" },
+              "events": { "click": { "action": "agent-message", "message": "skip to next interval" } }
+            }
+          ]
+        },
+        { "type": "divider", "props": {} },
+        {
+          "type": "input",
+          "props": { "value": "$bindings.currentTask", "placeholder": "What are you focusing on?" },
+          "events": { "change": { "action": "agent-message", "message": "set current task to: {{value}}" } }
+        },
+        {
+          "type": "key-value",
+          "props": {
+            "entries": [
+              { "key": "Today", "value": "$bindings.todayCount" },
+              { "key": "Current streak", "value": "$bindings.streak" },
+              { "key": "Next break in", "value": "$bindings.untilLongBreak" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "updatedAt": 0
+}

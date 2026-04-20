@@ -1,0 +1,6 @@
+{
+  "workMin": 25,
+  "breakMin": 5,
+  "longBreakMin": 15,
+  "sessionsUntilLongBreak": 4
+}
